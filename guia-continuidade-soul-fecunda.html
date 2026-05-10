@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Continuidade — Soul Fecunda</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ─── RESET & BASE ─────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ivory:      #F7F2EC;
+  --ivory-dark: #EDE5D8;
+  --earth:      #8B6B4A;
+  --earth-dark: #6B4F35;
+  --rose:       #C4887A;
+  --rose-light: #D9A89C;
+  --gold:       #B8935A;
+  --gold-light: #D4AF78;
+  --text:       #3A2E24;
+  --text-soft:  #6B5A4A;
+  --divider:    rgba(139,107,74,0.2);
+}
+
+html { font-size: 16px; }
+
+body {
+  background: #D4C9BB;
+  font-family: 'Jost', sans-serif;
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── PAGE LAYOUT ──────────────────────────────────── */
+.page {
+  width: 794px;
+  min-height: 1123px;
+  background: var(--ivory);
+  margin: 0 auto 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── COVER PAGE ────────────────────────────────────── */
+.cover {
+  background: var(--earth-dark);
+  display: flex;
+  flex-direction: column;
+  min-height: 1123px;
+}
+
+.cover-texture {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 80% 30%, rgba(212,175,120,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 15% 75%, rgba(196,136,122,0.12) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.cover-arc {
+  position: absolute;
+  right: -80px; top: 50%;
+  transform: translateY(-50%);
+  width: 600px; height: 600px;
+  border: 1px solid rgba(212,175,120,0.2);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.cover-arc::after {
+  content: '';
+  position: absolute; inset: 48px;
+  border: 1px solid rgba(212,175,120,0.1);
+  border-radius: 50%;
+}
+
+.cover-inner {
+  position: relative;
+  z-index: 2;
+  padding: 80px 72px;
+  display: flex;
+  flex-direction: column;
+  height: 1123px;
+  justify-content: space-between;
+}
+
+.cover-eyebrow {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  opacity: 0.8;
+}
+
+.cover-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.cover-tag {
+  display: inline-block;
+  background: rgba(212,175,120,0.15);
+  border: 1px solid rgba(212,175,120,0.3);
+  color: var(--gold-light);
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  margin-bottom: 36px;
+  width: fit-content;
+}
+
+.cover-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 1.1;
+  color: var(--ivory);
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+
+.cover-title em {
+  font-style: italic;
+  color: var(--rose-light);
+}
+
+.cover-subtitle {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(247,242,236,0.65);
+  max-width: 400px;
+  margin-bottom: 56px;
+}
+
+.cover-divider {
+  width: 48px;
+  height: 1px;
+  background: var(--gold-light);
+  opacity: 0.4;
+  margin-bottom: 28px;
+}
+
+.cover-for {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: rgba(247,242,236,0.55);
+}
+
+.cover-brand {
+  text-align: right;
+}
+
+.cover-brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--ivory);
+  opacity: 0.7;
+}
+
+.cover-brand-handle {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gold-light);
+  opacity: 0.5;
+}
+
+/* ─── CONTENT PAGES ─────────────────────────────────── */
+.content-page {
+  padding: 72px 72px 80px;
+}
+
+/* Top bar accent */
+.page::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, var(--earth-dark) 0%, var(--rose) 50%, var(--gold) 100%);
+  position: absolute;
+  top: 0; left: 0; right: 0;
+}
+
+.cover::before { display: none; }
+
+/* Page number */
+.page-number {
+  position: absolute;
+  bottom: 28px; right: 40px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  color: var(--earth);
+  opacity: 0.4;
+  letter-spacing: 1px;
+}
+
+/* ─── SECTION HEADER ────────────────────────────────── */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--earth);
+  margin-bottom: 12px;
+}
+
+.section-label::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--earth);
+  opacity: 0.5;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 46px;
+  line-height: 1.15;
+  color: var(--earth-dark);
+  margin-bottom: 40px;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--rose);
+}
+
+/* ─── BODY TEXT ──────────────────────────────────────── */
+p {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+p strong {
+  font-weight: 500;
+  color: var(--earth-dark);
+}
+
+/* ─── DIVIDER ────────────────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--divider);
+  margin: 36px 0;
+}
+
+.divider-gold {
+  border-top-color: rgba(184,147,90,0.35);
+}
+
+/* ─── PILLAR BLOCK ───────────────────────────────────── */
+.pillar-block {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 28px;
+  padding: 24px 28px;
+  background: var(--ivory-dark);
+  border-left: 3px solid var(--earth);
+  position: relative;
+}
+
+.pillar-block.rose { border-left-color: var(--rose); }
+.pillar-block.gold { border-left-color: var(--gold); }
+
+.pillar-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  line-height: 1;
+  color: var(--earth);
+  opacity: 0.3;
+  flex-shrink: 0;
+  width: 36px;
+  margin-top: 2px;
+}
+
+.pillar-block.rose .pillar-num { color: var(--rose); }
+.pillar-block.gold .pillar-num { color: var(--gold); }
+
+.pillar-content {}
+.pillar-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--earth-dark);
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.pillar-desc {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-soft);
+  margin: 0;
+}
+
+/* ─── ROUTINE TABLE ──────────────────────────────────── */
+.routine-row {
+  display: flex;
+  gap: 0;
+  margin-bottom: 2px;
+}
+
+.routine-day {
+  flex: 0 0 140px;
+  background: var(--earth-dark);
+  color: var(--ivory);
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+}
+
+.routine-row:nth-child(even) .routine-day { background: var(--earth); }
+
+.routine-content {
+  flex: 1;
+  background: var(--ivory-dark);
+  padding: 12px 20px;
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  line-height: 1.5;
+}
+
+.routine-tag {
+  margin-left: auto;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--earth);
+  opacity: 0.6;
+  flex-shrink: 0;
+  padding-left: 16px;
+}
+
+/* ─── HIGHLIGHT BOX ──────────────────────────────────── */
+.highlight-box {
+  background: var(--ivory-dark);
+  border: 1px solid rgba(184,147,90,0.3);
+  padding: 32px 36px;
+  margin: 32px 0;
+  position: relative;
+}
+
+.highlight-box::before {
+  content: '✦';
+  position: absolute;
+  top: -10px; left: 32px;
+  background: var(--ivory-dark);
+  padding: 0 8px;
+  font-size: 14px;
+  color: var(--gold);
+}
+
+.highlight-box p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--earth-dark);
+  margin: 0;
+}
+
+/* ─── CHECKLIST ──────────────────────────────────────── */
+.checklist {
+  list-style: none;
+  margin: 24px 0;
+}
+
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--divider);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.checklist li:last-child { border-bottom: none; }
+
+.check-box {
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--earth);
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  opacity: 0.5;
+}
+
+.checklist li strong {
+  display: block;
+  font-weight: 500;
+  color: var(--earth-dark);
+  margin-bottom: 2px;
+}
+
+/* ─── TWO COLUMN ─────────────────────────────────────── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 24px 0;
+}
+
+.col-card {
+  background: var(--ivory-dark);
+  padding: 24px;
+  border-top: 3px solid var(--earth);
+}
+
+.col-card.rose { border-top-color: var(--rose); }
+.col-card.gold { border-top-color: var(--gold); }
+
+.col-card-label {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--earth);
+  margin-bottom: 14px;
+}
+
+.col-card.rose .col-card-label { color: var(--rose); }
+.col-card.gold .col-card-label { color: var(--gold); }
+
+.col-card p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.col-card p:last-child { margin-bottom: 0; }
+
+/* ─── STEP FLOW ──────────────────────────────────────── */
+.step-flow {
+  margin: 28px 0;
+}
+
+.step {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+
+.step-dot {
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+  background: var(--earth-dark);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  color: var(--ivory);
+  margin-top: 1px;
+}
+
+.step.rose .step-dot { background: var(--rose); }
+.step.gold .step-dot { background: var(--gold); }
+
+.step-text {}
+.step-text strong {
+  display: block;
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--earth-dark);
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+.step-text p {
+  font-size: 14px;
+  margin: 0;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+/* ─── CLOSING PAGE ───────────────────────────────────── */
+.closing-page {
+  background: var(--ivory-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 88px 72px;
+  min-height: 1123px;
+  position: relative;
+}
+
+.closing-ornament {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px;
+  color: var(--gold);
+  opacity: 0.5;
+  margin-bottom: 40px;
+  letter-spacing: 12px;
+}
+
+.closing-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 54px;
+  line-height: 1.2;
+  color: var(--earth-dark);
+  margin-bottom: 28px;
+  max-width: 520px;
+}
+
+.closing-title em {
+  font-style: italic;
+  color: var(--rose);
+}
+
+.closing-text {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-soft);
+  max-width: 480px;
+  margin-bottom: 56px;
+}
+
+.closing-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--earth-dark);
+  opacity: 0.6;
+}
+
+/* ─── SIGNATURE ──────────────────────────────────────── */
+.signature {
+  position: absolute;
+  bottom: 18px; left: 28px;
+  font-family: 'Jost', sans-serif;
+  font-size: 9px;
+  color: rgba(107,79,53,0.2);
+  letter-spacing: 0.5px;
+}
+
+/* ─── INLINE NOTE ────────────────────────────────────── */
+.inline-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  background: rgba(184,147,90,0.1);
+  border-left: 2px solid var(--gold);
+  margin: 20px 0;
+  font-size: 14px;
+  color: var(--earth-dark);
+  line-height: 1.6;
+}
+
+.inline-note-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ─── PRINT ──────────────────────────────────────────── */
+@media print {
+  body { background: none; }
+  .page { margin: 0; box-shadow: none; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- CAPA                                              -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="page cover">
+  <div class="cover-texture"></div>
+  <div class="cover-arc"></div>
+  <div class="cover-inner">
+
+    <div class="cover-eyebrow">Soul Fecunda — Material de Continuidade</div>
+
+    <div class="cover-center">
+      <div class="cover-tag">Guia para Agda</div>
+      <h1 class="cover-title">Como levar a Soul Fecunda <em>adiante</em></h1>
+      <p class="cover-subtitle">Tudo que você precisa saber para continuar essa missão com a sua própria voz, no seu próprio ritmo.</p>
+      <div class="cover-divider"></div>
+      <p class="cover-for">Preparado com cuidado para você, Agda.</p>
+    </div>
+
+    <div class="cover-brand">
+      <div class="cover-brand-name">Soul Fecunda</div>
+      <div class="cover-brand-handle">@soulfecunda</div>
+    </div>
+
+  </div>
+  <p class="signature">conteúdo criado por Maria Loyola — estrategista de conteúdo e storyteller</p>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PÁG 2 — ANTES DE COMEÇAR                         -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="page content-page">
+
+  <div class="section-label">Introdução</div>
+  <h2 class="section-title">Antes de <em>começar</em></h2>
+
+  <p>Este guia foi feito para ser consultado, não decorado. Você não precisa seguir tudo ao mesmo tempo nem ter uma produção perfeita a cada semana. O que você precisa é de clareza sobre o que construiu, confiança no que tem a dizer e um ritmo que caiba na sua vida real.</p>
+
+  <p>A Soul Fecunda tem um propósito muito específico: <strong>acompanhar a mulher que espera um filho e não quer pausar a própria vida enquanto aguarda.</strong> Esse é o seu norte. Sempre que você tiver dúvida sobre o que postar, o que responder ou o que criar, volte a essa frase.</p>
+
+  <div class="highlight-box">
+    <p>Você não precisa ser expert em redes sociais. Você precisa ser você — com tudo que já viveu, com a fé que tem e com a honestidade que essa comunidade merece.</p>
+  </div>
+
+  <p>Este guia está organizado em cinco partes. Leia no seu tempo, sem pressa.</p>
+
+  <hr class="divider">
+
+  <div class="step-flow">
+    <div class="step">
+      <div class="step-dot">1</div>
+      <div class="step-text">
+        <strong>Os pilares do perfil</strong>
+        <p>O que a Soul Fecunda fala — e o que ela não fala.</p>
+      </div>
+    </div>
+    <div class="step rose">
+      <div class="step-dot">2</div>
+      <div class="step-text">
+        <strong>Como criar conteúdo sem depender de inspiração</strong>
+        <p>Uma rotina simples para produzir mesmo nos dias difíceis.</p>
+      </div>
+    </div>
+    <div class="step gold">
+      <div class="step-dot">3</div>
+      <div class="step-text">
+        <strong>A sua voz como ferramenta principal</strong>
+        <p>Como usar o que você já tem — sua história, sua fé, seu cotidiano.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-dot">4</div>
+      <div class="step-text">
+        <strong>Como responder à comunidade</strong>
+        <p>Tom, limites e presença nos comentários e mensagens.</p>
+      </div>
+    </div>
+    <div class="step rose">
+      <div class="step-dot">5</div>
+      <div class="step-text">
+        <strong>Referências e recursos para continuar crescendo</strong>
+        <p>O que consultar quando precisar de apoio técnico ou criativo.</p>
+      </div>
+    </div>
+  </div>
+
+  <span class="page-number">02</span>
+  <p class="signature">conteúdo criado por Maria Loyola — estrategista de conteúdo e storyteller</p>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PÁG 3 — OS PILARES                               -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="page content-page">
+
+  <div class="section-label">Parte 1</div>
+  <h2 class="section-title">Os pilares do <em>perfil</em></h2>
+
+  <p>A Soul Fecunda se apoia em seis pilares de conteúdo. Eles existem para garantir que o perfil tenha variedade sem perder o foco. Pense neles como categorias — você nunca vai ficar sem saber o que postar se souber em qual pilar está trabalhando.</p>
+
+  <div class="pillar-block">
+    <div class="pillar-num">1</div>
+    <div class="pillar-content">
+      <div class="pillar-name">Espiritualidade na espera</div>
+      <p class="pillar-desc">Fé, oração, liturgia, santos, escritura. Como a espiritualidade católica alimenta quem está no meio do caminho — não só no final dele.</p>
+    </div>
+  </div>
+
+  <div class="pillar-block rose">
+    <div class="pillar-num">2</div>
+    <div class="pillar-content">
+      <div class="pillar-name">A vida que não para</div>
+      <p class="pillar-desc">Hábitos, corpo, trabalho, relacionamentos, alegria cotidiana. Tudo que lembra essa mulher que ela existe além do desejo que ainda não chegou.</p>
+    </div>
+  </div>
+
+  <div class="pillar-block gold">
+    <div class="pillar-num">3</div>
+    <div class="pillar-content">
+      <div class="pillar-name">Testemunho e história pessoal</div>
+      <p class="pillar-desc">A sua voz, a sua jornada, o que você aprendeu. O testemunho real é o conteúdo mais poderoso que esse perfil pode ter — e só você pode dar.</p>
+    </div>
+  </div>
+
+  <div class="pillar-block">
+    <div class="pillar-num">4</div>
+    <div class="pillar-content">
+      <div class="pillar-name">Acolhimento e comunidade</div>
+      <p class="pillar-desc">Espaço para que a mulher se veja. Perguntas, convites à reflexão, escuta ativa. Conteúdo que não ensina — que acompanha.</p>
+    </div>
+  </div>
+
+  <div class="pillar-block rose">
+    <div class="pillar-num">5</div>
+    <div class="pillar-content">
+      <div class="pillar-name">Informação útil e desmistificação</div>
+      <p class="pillar-desc">Dados sobre infertilidade, saúde, tratamentos — apresentados com cuidado, sem drama, sem julgamento. A mulher bem informada toma decisões mais conscientes.</p>
+    </div>
+  </div>
+
+  <div class="pillar-block gold">
+    <div class="pillar-num">6</div>
+    <div class="pillar-content">
+      <div class="pillar-name">Esperança concreta</div>
+      <p class="pillar-desc">Histórias de superação, anúncios de chegada, memórias de quem já esperou. Não como promessa, mas como prova de que o caminho existe.</p>
+    </div>
+  </div>
+
+  <div class="inline-note">
+    <span class="inline-note-icon">↳</span>
+    <span>Uma boa regra prática: <strong>não poste dois conteúdos do mesmo pilar seguidos.</strong> Alterne para que o perfil respire e acolha mulheres em momentos diferentes da jornada.</span>
+  </div>
+
+  <span class="page-number">03</span>
+  <p class="signature">conteúdo criado por Maria Loyola — estrategista de conteúdo e storyteller</p>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PÁG 4 — ROTINA DE CONTEÚDO                       -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="page content-page">
+
+  <div class="section-label">Parte 2</div>
+  <h2 class="section-title">Como criar conteúdo <em>sem depender</em> da inspiração</h2>
+
+  <p>Inspiração é bem-vinda. Mas uma rotina estruturada é o que sustenta o perfil nos dias em que você está cansada, sobrecarregada ou sem ideia nenhuma. O segredo não é ser criativa todo dia — é ter um sistema que funciona mesmo quando a criatividade demora a chegar.</p>
+
+  <p>A sugestão abaixo é um ritmo mínimo viável: <strong>quatro posts por semana no feed</strong> e presença regular nos stories. Se puder mais, ótimo. Se precisar de menos em alguma semana, tudo bem — o que importa é não desaparecer por mais de dez dias consecutivos.</p>
+
+  <hr class="divider divider-gold">
+
+  <p style="font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--earth-dark); margin-bottom:16px;"><em>Sugestão de rotina semanal</em></p>
+
+  <div class="routine-row">
+    <div class="routine-day">Segunda</div>
+    <div class="routine-content">
+      Post de espiritualidade — versículo, oração ou reflexão litúrgica
+      <span class="routine-tag">Pilar 1</span>
+    </div>
+  </div>
+  <div class="routine-row">
+    <div class="routine-day">Quarta</div>
+    <div class="routine-content">
+      Carrossel ou imagem — hábito, autocuidado ou informação útil
+      <span class="routine-tag">Pilar 2 ou 5</span>
+    </div>
+  </div>
+  <div class="routine-row">
+    <div class="routine-day">Sexta</div>
+    <div class="routine-content">
+      Testemunho pessoal ou conteúdo de acolhimento — sua voz diretamente
+      <span class="routine-tag">Pilar 3 ou 4</span>
+    </div>
+  </div>
+  <div class="routine-row">
+    <div class="routine-day">Domingo</div>
+    <div class="routine-content">
+      Post de esperança — história, memória ou celebração
+      <span class="routine-tag">Pilar 6</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <p style="font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--earth-dark); margin-bottom:16px;"><em>Stories: presença diária ou quase diária</em></p>
+
+  <p>Os stories são o seu espaço mais livre. Use-os para mostrar o bastidor, compartilhar um pensamento solto, responder perguntas, repostar algo que te tocou. Não precisa ser produzido — pode ser espontâneo.</p>
+
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-card-label">Stories que funcionam bem</div>
+      <p>Áudios ou vídeos curtos com reflexões do dia</p>
+      <p>Perguntas abertas para a comunidade responder</p>
+      <p>Trecho de uma leitura que te marcou</p>
+      <p>Um momento simples do seu cotidiano</p>
+    </div>
+    <div class="col-card rose">
+      <div class="col-card-label">Stories para evitar</div>
+      <p>Conteúdo produzido em excesso que parece anúncio</p>
+      <p>Repostagens automáticas sem comentário seu</p>
+      <p>Comunicados formais ou avisos sem contexto</p>
+      <p>Ausência muito longa sem nenhum aviso</p>
+    </div>
+  </div>
+
+  <span class="page-number">04</span>
+  <p class="signature">conteúdo criado por Maria Loyola — estrategista de conteúdo e storyteller</p>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PÁG 5 — A SUA VOZ                                -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="page content-page">
+
+  <div class="section-label">Parte 3</div>
+  <h2 class="section-title">A sua voz como <em>ferramenta principal</em></h2>
+
+  <p>A maior diferença entre a Soul Fecunda e qualquer outro perfil sobre maternidade é você. Não a estética, não o formato, não a frequência de postagem. Você — com a sua história, a sua fé vivida por dentro, a sua forma de enxergar a espera.</p>
+
+  <p>Isso significa que <strong>o melhor conteúdo que esse perfil pode ter não exige pesquisa nem planejamento prévio.</strong> Exige honestidade e coragem de aparecer como você realmente é.</p>
+
+  <hr class="divider divider-gold">
+
+  <p style="font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--earth-dark); margin-bottom:20px;"><em>Como transformar a sua experiência em conteúdo</em></p>
+
+  <div class="step-flow">
+    <div class="step">
+      <div class="step-dot">1</div>
+      <div class="step-text">
+        <strong>Observe o que te atravessa</strong>
+        <p>Uma frase ouvida na missa, um sentimento difícil de nomear, um momento de paz inesperado. Anote no celular antes de esquecer. Esses fragmentos viram posts.</p>
+      </div>
+    </div>
+    <div class="step rose">
+      <div class="step-dot">2</div>
+      <div class="step-text">
+        <strong>Escreva na primeira pessoa</strong>
+        <p>Não "muitas mulheres sentem". Escreva "eu senti", "eu aprendi", "eu ainda estou aprendendo". A especificidade do particular é o que toca o universal.</p>
+      </div>
+    </div>
+    <div class="step gold">
+      <div class="step-dot">3</div>
+      <div class="step-text">
+        <strong>Termine com uma abertura</strong>
+        <p>Cada post de testemunho pode terminar com uma pergunta ou com uma frase que convida a mulher a se reconhecer. Não para gerar engajamento — para criar conexão real.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-dot">4</div>
+      <div class="step-text">
+        <strong>Use os áudios que você já grava</strong>
+        <p>Os seus áudios inspiracionais são material bruto de conteúdo. Ouça, escolha um trecho, transforme em legenda, reels ou reflexão escrita.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <p>Você não precisa ter chegado no destino para falar sobre o caminho. A mulher que te segue não quer alguém que já superou — quer alguém que ainda está, com fé.</p>
+  </div>
+
+  <hr class="divider">
+
+  <p style="font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--earth-dark); margin-bottom:16px;"><em>Tom de voz: o que manter sempre</em></p>
+
+  <div class="two-col">
+    <div class="col-card gold">
+      <div class="col-card-label">O que define a voz Soul Fecunda</div>
+      <p>Acolhimento sem condescendência</p>
+      <p>Espiritualidade viva, não decorada</p>
+      <p>Leveza mesmo nos temas difíceis</p>
+      <p>Honestidade antes da perfeição</p>
+    </div>
+    <div class="col-card">
+      <div class="col-card-label">O que essa voz não faz</div>
+      <p>Prometer cura ou resultados</p>
+      <p>Julgar escolhas de tratamento</p>
+      <p>Usar linguagem clínica sem humanidade</p>
+      <p>Performar otimismo quando não é real</p>
+    </div>
+  </div>
+
+  <span class="page-number">05</span>
+  <p class="signature">conteúdo criado por Maria Loyola — estrategista de conteúdo e storyteller</p>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PÁG 6 — COMUNIDADE                               -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="page content-page">
+
+  <div class="section-label">Parte 4</div>
+  <h2 class="section-title">Como responder à <em>comunidade</em></h2>
+
+  <p>O que diferencia uma conta com seguidores de uma comunidade real é a qualidade da presença — não o número de interações. Uma resposta honesta e cuidadosa a dez mensagens vale mais do que cinquenta respostas automáticas e genéricas.</p>
+
+  <hr class="divider divider-gold">
+
+  <p style="font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--earth-dark); margin-bottom:20px;"><em>Nos comentários do feed</em></p>
+
+  <ul class="checklist">
+    <li>
+      <div class="check-box"></div>
+      <div>
+        <strong>Responda a toda mulher que compartilha algo pessoal</strong>
+        Uma linha sincera é suficiente. Não precisa de conselho — um "obrigada por compartilhar isso aqui" já cria vínculo real.
+      </div>
+    </li>
+    <li>
+      <div class="check-box"></div>
+      <div>
+        <strong>Não responda perguntas médicas com informação médica</strong>
+        Redirecione com cuidado: "Esse é um tema que merece uma conversa com um especialista de confiança. O que posso oferecer aqui é companhia nesse caminho."
+      </div>
+    </li>
+    <li>
+      <div class="check-box"></div>
+      <div>
+        <strong>Quando uma mensagem te emocionar, pode dizer</strong>
+        Autenticidade cria mais confiança do que distância profissional. Se algo te tocou, compartilhar isso é um ato de comunidade.
+      </div>
+    </li>
+  </ul>
+
+  <hr class="divider">
+
+  <p style="font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--earth-dark); margin-bottom:20px;"><em>No direct — mensagens privadas</em></p>
+
+  <ul class="checklist">
+    <li>
+      <div class="check-box"></div>
+      <div>
+        <strong>Defina um horário para responder</strong>
+        Uma janela por dia é suficiente. Sem isso, você vai se sentir sempre em dívida — e a conta vai virar um peso em vez de uma missão.
+      </div>
+    </li>
+    <li>
+      <div class="check-box"></div>
+      <div>
+        <strong>Para mensagens muito intensas, responda com brevidade e cuidado</strong>
+        Você não é terapeuta nem diretora espiritual. Pode acolher com presença sem precisar resolver. "Estou aqui com você nessa" já é muito.
+      </div>
+    </li>
+    <li>
+      <div class="check-box"></div>
+      <div>
+        <strong>Crie uma mensagem padrão para pedir apoio profissional</strong>
+        Para casos de sofrimento intenso, tenha pronto algo como: "O que você está sentindo merece cuidado real. Falar com um psicólogo ou com sua equipe médica pode ser um passo importante."
+      </div>
+    </li>
+  </ul>
+
+  <div class="inline-note">
+    <span class="inline-note-icon">↳</span>
+    <span>A sua presença na comunidade não precisa ser constante para ser real. <strong>Consistência regular vale mais do que disponibilidade total.</strong> Você também precisa de espaço para a sua própria vida.</span>
+  </div>
+
+  <span class="page-number">06</span>
+  <p class="signature">conteúdo criado por Maria Loyola — estrategista de conteúdo e storyteller</p>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PÁG 7 — RECURSOS E REFERÊNCIAS                   -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="page content-page">
+
+  <div class="section-label">Parte 5</div>
+  <h2 class="section-title">Recursos para <em>continuar crescendo</em></h2>
+
+  <p>Você não precisa aprender tudo ao mesmo tempo. Mas à medida que o perfil crescer, algumas ferramentas e referências vão facilitar muito o seu trabalho. Aqui estão os recursos mais práticos — organizados por ordem de prioridade.</p>
+
+  <hr class="divider divider-gold">
+
+  <p style="font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--earth-dark); margin-bottom:16px;"><em>Ferramentas de criação</em></p>
+
+  <div class="step-flow">
+    <div class="step gold">
+      <div class="step-dot">→</div>
+      <div class="step-text">
+        <strong>Canva</strong>
+        <p>Para criar posts e carrosséis com a identidade visual da Soul Fecunda. Guarde os seus templates — não recrie do zero toda vez. Use as cores: marfim, terra, rosê e dourado.</p>
+      </div>
+    </div>
+    <div class="step gold">
+      <div class="step-dot">→</div>
+      <div class="step-text">
+        <strong>CapCut ou Reels nativo</strong>
+        <p>Para reels simples. Você não precisa de edição elaborada — um vídeo com boa luz, sua voz e legendas já funciona muito bem para esse perfil.</p>
+      </div>
+    </div>
+    <div class="step gold">
+      <div class="step-dot">→</div>
+      <div class="step-text">
+        <strong>Notion ou Google Docs</strong>
+        <p>Para organizar as suas ideias de conteúdo. Crie um banco de ideias simples: uma lista com temas que você quer abordar, fragmentos de texto, áudios a transformar.</p>
+      </div>
+    </div>
+    <div class="step gold">
+      <div class="step-dot">→</div>
+      <div class="step-text">
+        <strong>Later ou Meta Business Suite</strong>
+        <p>Para agendar posts com antecedência. Isso libera a sua semana e garante consistência mesmo nos dias mais cheios.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <p style="font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--earth-dark); margin-bottom:16px;"><em>Quando precisar de apoio criativo</em></p>
+
+  <p>Se em algum momento você sentir que está sem ideias, sem energia criativa ou sem saber o que postar, volte a estas três fontes:</p>
+
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-card-label">Fontes de conteúdo sempre disponíveis</div>
+      <p><strong>Os Salmos.</strong> São 150 textos sobre a experiência humana — dor, espera, alegria, fé. Sempre haverá um que ecoa o que você está sentindo ou o que a sua comunidade precisa ouvir.</p>
+      <p><strong>As suas mensagens de áudio.</strong> Ouça o que você já gravou. A inspiração que você gerou para outras pessoas também é para você.</p>
+    </div>
+    <div class="col-card rose">
+      <div class="col-card-label">Quando a criatividade trava</div>
+      <p><strong>Pergunte à comunidade.</strong> Um stories com "o que você está sentindo essa semana?" não é preguiça criativa — é escuta ativa. E as respostas viram conteúdo.</p>
+      <p><strong>Reposte com reflexão.</strong> Uma frase de um livro, uma passagem de uma santa, um texto que te tocou — com o seu comentário, isso já é conteúdo Soul Fecunda.</p>
+    </div>
+  </div>
+
+  <div class="inline-note">
+    <span class="inline-note-icon">↳</span>
+    <span>Você também pode voltar a este material sempre que precisar reorientar o perfil. Ele foi feito para ser uma referência permanente, não apenas para os primeiros dias.</span>
+  </div>
+
+  <span class="page-number">07</span>
+  <p class="signature">conteúdo criado por Maria Loyola — estrategista de conteúdo e storyteller</p>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PÁG 8 — CHECKLIST OPERACIONAL                    -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="page content-page">
+
+  <div class="section-label">Referência rápida</div>
+  <h2 class="section-title">Checklist <em>semanal</em></h2>
+
+  <p>Use esta página como referência rápida. Cada semana, antes de começar a produzir, percorra estes pontos. Não é uma obrigação — é um apoio para que nenhuma parte importante do trabalho fique esquecida.</p>
+
+  <hr class="divider divider-gold">
+
+  <p style="font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:500; color:var(--earth-dark); margin-bottom:16px; letter-spacing:1px; text-transform:uppercase; font-family:'Jost',sans-serif;">Planejamento (início da semana)</p>
+
+  <ul class="checklist">
+    <li><div class="check-box"></div><div>Defini em qual pilar vai cada post desta semana?</div></li>
+    <li><div class="check-box"></div><div>Tenho pelo menos um conteúdo da minha própria voz ou história?</div></li>
+    <li><div class="check-box"></div><div>Verifiquei se há datas litúrgicas relevantes esta semana?</div></li>
+    <li><div class="check-box"></div><div>Tenho conteúdo programado ou sei quando vou criar?</div></li>
+  </ul>
+
+  <hr class="divider">
+
+  <p style="font-family:'Jost',sans-serif; font-size:16px; font-weight:500; color:var(--earth-dark); margin-bottom:16px; letter-spacing:1px; text-transform:uppercase;">Criação e publicação</p>
+
+  <ul class="checklist">
+    <li><div class="check-box"></div><div>A legenda está escrita em linguagem acessível, sem termos clínicos desnecessários?</div></li>
+    <li><div class="check-box"></div><div>O post convida à reflexão ou à conexão — não apenas informa?</div></li>
+    <li><div class="check-box"></div><div>A identidade visual está consistente: paleta, tipografia, proporção?</div></li>
+    <li><div class="check-box"></div><div>Adicionei hashtags e alt text descritivo na imagem?</div></li>
+  </ul>
+
+  <hr class="divider">
+
+  <p style="font-family:'Jost',sans-serif; font-size:16px; font-weight:500; color:var(--earth-dark); margin-bottom:16px; letter-spacing:1px; text-transform:uppercase;">Comunidade (ao longo da semana)</p>
+
+  <ul class="checklist">
+    <li><div class="check-box"></div><div>Respondi os comentários mais significativos dos posts recentes?</div></li>
+    <li><div class="check-box"></div><div>Reservei um momento para ler as mensagens no direct?</div></li>
+    <li><div class="check-box"></div><div>Publiquei algo nos stories nos últimos dois dias?</div></li>
+  </ul>
+
+  <hr class="divider">
+
+  <p style="font-family:'Jost',sans-serif; font-size:16px; font-weight:500; color:var(--earth-dark); margin-bottom:16px; letter-spacing:1px; text-transform:uppercase;">Cuidado com você</p>
+
+  <ul class="checklist">
+    <li><div class="check-box"></div><div>Estou criando a partir de um lugar de presença — não de obrigação ou culpa?</div></li>
+    <li><div class="check-box"></div><div>Se precisei me afastar um pouco essa semana, está tudo bem.</div></li>
+    <li><div class="check-box"></div><div>A missão da Soul Fecunda é sustentável para a minha vida como ela é agora?</div></li>
+  </ul>
+
+  <span class="page-number">08</span>
+  <p class="signature">conteúdo criado por Maria Loyola — estrategista de conteúdo e storyteller</p>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PÁG 9 — FECHAMENTO                               -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="page closing-page">
+
+  <div class="closing-ornament">✦ ✦ ✦</div>
+
+  <h2 class="closing-title">Você já tem tudo que precisa para <em>continuar</em></h2>
+
+  <p class="closing-text">A Soul Fecunda não é um projeto que depende de uma equipe para existir. Ela nasceu de uma missão real — e missão não precisa de produção perfeita para ser verdadeira. Ela precisa de presença, consistência e fé no que se está fazendo.</p>
+
+  <p class="closing-text">Cada semana que você aparecer para essa comunidade, você estará dizendo a uma mulher em algum lugar que ela não está sozinha. Isso é suficiente. Isso é muito.</p>
+
+  <div class="closing-brand">Soul Fecunda</div>
+
+  <div style="margin-top: 64px; border-top: 1px solid rgba(139,107,74,0.2); padding-top: 48px; max-width: 480px; text-align: center;">
+    <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:15.5px; line-height:1.85; color:var(--text-soft); margin-bottom:32px;">
+      Agradeço muito pela grata oportunidade de trabalhar com você e ter feito parte de um projeto tão especial e significativo. Parabéns por sua coragem e entrega.
+    </p>
+    <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:20px; color:var(--earth-dark); margin-bottom:28px;">
+      Que Deus abençoe 🙏🏻
+    </p>
+    <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:14px; color:var(--text-soft); margin-bottom:8px; letter-spacing:0.5px;">
+      Conte comigo,
+    </p>
+    <p style="font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:500; color:var(--earth-dark); margin-bottom:4px; letter-spacing:1px;">
+      Maria Loyola
+    </p>
+    <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:12px; color:var(--earth); letter-spacing:2px; text-transform:uppercase; opacity:0.7;">
+      estrategista de conteúdo e storyteller
+    </p>
+  </div>
+
+  <p class="signature">conteúdo criado por Maria Loyola — estrategista de conteúdo e storyteller</p>
+</div>
+
+</body>
+</html>
